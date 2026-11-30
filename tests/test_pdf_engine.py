@@ -59,8 +59,8 @@ def test_gerar_pdf_artefato_html(tmp_path: Path):
         cwd=REPO_ROOT
     )
 
-    stderr_text = result.stderr or ""
-    if result.returncode != 0 and ("Executable doesn't exist" in stderr_text or "playwright install" in stderr_text):
+    command_output = f"{result.stdout or ''}\n{result.stderr or ''}"
+    if result.returncode != 0 and ("Executable doesn't exist" in command_output or "playwright install" in command_output):
         pytest.skip("Playwright Chromium browser não instalado neste ambiente.")
 
     assert result.returncode == 0, f"Falha na execução: {result.stderr}\n{result.stdout}"

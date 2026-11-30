@@ -2025,7 +2025,7 @@ class SlideDeckPDFGenerator:
         stem = html_path.stem if html_path.stem != "index" else parent_dir.name
         return pdf_dir / f"{stem}.pdf"
 
-    def build(self) -> bool:
+    def build(self, check_only: bool = False) -> bool:
         log_info(f"Processando Deck de Slides HTML: {self.html_file.name}")
         if self.verbose:
             print(f"       Origem:  {self.html_file}")
@@ -2034,6 +2034,10 @@ class SlideDeckPDFGenerator:
         if not self.html_file.exists():
             log_error(f"Arquivo não encontrado: {self.html_file}")
             return False
+
+        if check_only:
+            log_info(f"Deck de Slides verificado com sucesso (Modo Check-Only): {self.html_file.name}")
+            return True
 
         try:
             from playwright.sync_api import sync_playwright

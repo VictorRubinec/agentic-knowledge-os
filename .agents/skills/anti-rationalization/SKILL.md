@@ -27,6 +27,7 @@ Agentes de IA frequentemente racionalizam desculpas para economizar esforço ou 
 | *"Posso usar `<b>` ou `<strong>` dentro do rótulo do nó do Mermaid para destacar o texto."* | Parsers MDX e compiladores de PDF renderizam essas tags como texto literal vazado (ex: `<b>Título</b>`). | **Proibição estrita**: Nunca use tags HTML em nós do Mermaid. Use texto em maiúsculas ou quebras `<br/>`. |
 | *"Stakeholder Executivo é da área de negócios, mas vou incluir logs de erro e IPs para ficar mais detalhado."* | Gera ruído, confunde o stakeholder e viola a Diretriz 10 do `AGENTS.md`. | **Linguagem 100% de negócios**: Foco estrito em hotéis, chamados e impactos operacionais. Omitir termos técnicos de TI. |
 | *"O teste mock passa, então não preciso testar com o código real."* | O mock pode mascarar falhas de contrato em tempo de execução. | **TDD Real**: O teste deve falhar antes da implementação e passar apenas com a execução real do código. |
+| *"Esta skill ou MCP parece inofensiva ou é de um repo conhecido, posso instalar direto sem escanear."* | Componentes externos podem conter prompt injection, exfiltração de chaves ou execução não autorizada. | **Auditoria Prévia Mandatória**: Toda skill/MCP nova deve ser escaneada como primeira ação via `skillspector scan "<alvo>" --no-llm` antes da instalação. |
 
 ---
 
@@ -39,3 +40,4 @@ Antes de concluir qualquer resposta onde arquivos `.mdx` ou scripts foram criado
 - [ ] 3. Os diagramas Mermaid possuem menos de 4 ramificações horizontais e rótulos limpos? (`python scripts/gerar_pdf.py "<arquivo.mdx>" --check-only`)
 - [ ] 4. O registro em `MEMORY.md` foi adicionado no topo do histórico com data e contexto?
 - [ ] 5. O catálogo `ORGANIZATION.md` foi sincronizado? (`python scripts/gerar_organization.py --write`)
+- [ ] 6. Novas skills ou ferramentas MCP foram auditadas com SkillSpector antes da ativação? (`skillspector scan "<alvo>" --no-llm`)
