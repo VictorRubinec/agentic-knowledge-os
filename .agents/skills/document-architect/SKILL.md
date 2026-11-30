@@ -3,125 +3,74 @@ name: document-architect
 description: Arquiteto da Informação e Designer de Documentos HTML5 corporativos do Knowledge OS. Use sempre que for criar, redigir, diagramar, reestruturar ou validar novos artefatos HTML5 de documentação técnica, planos de ação, manuais ou relatórios executivos.
 ---
 
-# Skill: Document Architect (Arquitetura & Design de Documentos HTML5)
+# Skill: Document Architect (Design System v3 — Editorial Swiss-Tech)
 
-Esta skill orienta os agentes de IA a conceberem, estruturarem e diagramarem documentos técnicos e relatórios executivos em **HTML5 Standalone** rigorosamente alinhados ao Design System oficial do **Agentic Knowledge OS**.
+Esta skill orienta os agentes de IA a conceberem, estruturarem e diagramarem documentos técnicos e relatórios executivos no **Design System v3** do **Agentic Knowledge OS** (HTML5 Single-File + PDF A4 Blindado).
 
 ---
 
 ## 1. Regra de Ouro Inegociável (Proibição de Scaffolding Manual)
 
-- **REGRA SUPREMA**: É estritamente **PROIBIDO escrever a casca externa do HTML do zero** (tags `<html>`, `<head>`, CSS, scripts CDN e `<body>`) via comandos diretos ou `write_to_file`.
-- Todo e qualquer novo documento HTML DEVE ser inicializado através da CLI oficial de scaffolding:
+- **REGRA SUPREMA**: É estritamente **PROIBIDO escrever a casca externa do HTML do zero** (`<html>`, `<head>`, CSS ou scripts CDN) via comandos diretos ou `write_file`.
+- Todo **novo documento** deve ser descrito em YAML/JSON declarativo e compilado pela CLI oficial v3:
   ```bash
-  python scripts/novo_documento.py \
-    --titulo "Título Oficial do Documento" \
-    --arquivo "caminho/do/arquivo.html" \
-    --preset plano-acao|nota-tecnica|relatorio-executivo|tarefa \
-    --tags "Tag1,Tag2,Tag3"
+  python scripts/compilar_relatorio.py "caminho/do/spec.yaml" \
+    --output-html "caminho/do/documento.html" \
+    --output-pdf "caminho/do/pdf/documento.pdf"
   ```
 - **Fluxo de Trabalho Obrigatório**:
-  1. Executar `python scripts/novo_documento.py` para gerar a estrutura base 100% blindada e conforme.
-  2. Editar o conteúdo técnico estritamente dentro da tag `<main>` utilizando a ferramenta `replace_file_content`.
-  3. Validar a conformidade de DOM e compilar o PDF corporativo:
-     ```bash
-     python scripts/gerar_pdf.py "caminho/do/arquivo.html"
-     ```
+  1. Redigir o arquivo `.yaml` utilizando os blocos semânticos oficiais (`scripts/ds_components.py`).
+  2. Compilar o HTML5 single-file (CSS Tokens embutidos, zero CDN de layout, SVGs congelados) e o PDF A4 blindado com `python scripts/compilar_relatorio.py`.
+  3. Confirmar no output `[AUDITORIA]` que `Overflow=False`, `SVGsVazios=0` e `Erros=0`.
+  4. *(Legado v2)* Para manutenção pontual de documentos v2 já existentes, permanecem disponíveis `scripts/novo_documento.py` e `scripts/gerar_pdf.py`.
 
 ---
 
-## 2. Anatomia Canônica do Design System
+## 2. Tokens, Temas e Densidades (SSOT em `templates/ds/`)
 
-Todos os documentos no Knowledge OS seguem o princípio de **página contínua fluida corporativa** (formato editorial impresso A4), e **NUNCA** o formato de dashboard ou card flutuante.
+- **Temas (`meta.theme`)**: `knowledge-os` (padrão), `join4`, `triade`, `atlantica`, `studio-kustom`, `rpg`.
+- **Densidades (`meta.density`)**: `default` (padrão), `compact` (alta densidade para planos/checklists), `executive` (respiro editorial amplo para diretoria).
+- **Cabeçalhos (`meta.header_style`)**: `editorial` (técnico limpo) ou `executive` (faixa superior 4px na cor do tema para clientes/diretoria).
+- **Showroom de Referência**: `templates/ds/showroom.html`.
 
-| Elemento | Regra Estrita de Conformidade | Padrão Proibido (Anti-Pattern) |
+---
+
+## 3. Catálogo Oficial de Blocos Declarativos (`scripts/ds_components.py`)
+
+| Bloco (`type`) | Finalidade | Observações |
 | :--- | :--- | :--- |
-| **Fundo da Página (`<body>`)** | `bg-white text-slate-800 antialiased` | `bg-slate-50`, `bg-gray-*` ou fundos escuros. |
-| **Container Raiz** | `.document-container max-w-4xl mx-auto px-6 py-8 sm:px-12 sm:py-12` | Caixas com `border`, `rounded-xl` ou `shadow-*` envolvendo a página. |
-| **Cabeçalho Corporativo** | `.header-cover` com bolinha azul `bg-brand-500` e badge de status. | Cabeçalhos sem hierarquia ou pílulas soltas. |
-| **Grade de Metadados** | Grid em 4 colunas (`.grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-xs mt-6`). | Metadados inline em texto monoespaçado puro. |
-| **Pílulas de Contexto** | Sequence de badges coloridos no topo de `<main>` gerados via `--tags`. | Tags no fim do documento ou ausência de tags. |
+| `paragraph`, `subheading`, `list` | Texto editorial, subtítulos H3 e listas | Sem emojis em títulos ou corpo. |
+| `kpi_grid` | 2 a 4 cartões de KPI com `sparkline` e `delta` | Usa `tabular-nums` automaticamente. |
+| `callout` | Alertas (`info`, `success`, `warning`, `danger`) | Ícone Lucide SVG inline. |
+| `decision` | Caixa de decisão arquitetural / ADR | Inclui justificativa, responsável e data. |
+| `kv_grid`, `stat_bar` | Pares chave-valor e faixa de 4 métricas inline | Ideais para fichas técnicas. |
+| `code_block` | Snippets cirúrgicos (`filename`, `language`, `code`) | Manter < 15 linhas. |
+| `table` | Tabelas corporativas com quebra A4 segura | Suporta células `title+sub`, `badge`, `owner`, `progress`, `link`, `code` e `align: right`. |
+| `comparison` | Comparativo 2 colunas (`left` vs `right`) | Ideal para Antes/Depois ou Legado/Proposto. |
+| `bar_chart`, `stacked_bar` | Gráficos vetoriais em SVG puro | Zero JS em runtime, nitidez 100% em PDF. |
+| `feature_grid` | Grade de 2 ou 3 cartões de pilares com ícone | Substitui antigos cards `border-l-4`. |
+| `timeline` | Linha do tempo cronológica em 2 colunas | Ordem decrescente (mais recente no topo). |
+| `checklist` | Checklist vetorial (`text`, `done: true/false`) | Alinhamento flexbox sem hacks CSS. |
+| `links_list`, `signoff` | Lista de referências cruzadas e rodapé de aprovação | Preservar links relativos válidos. |
+| `architecture_v2` | **Diagrama estrutural ELK.js + Rough.js (Excalidraw)** | Aninhamento recursivo `children`, paleta 60-30-10 (`actor`, `core`, `data`, `event`, `security`), pré-congelado em SVG. |
+| `diagram_cascade`, `diagram_flow` | Fluxogramas em grade 3×N com Gates ou fluxo linear | Renderização 100% SVG vetorial. |
+| `grid_2`, `page_break` | Composição lado a lado e quebra manual A4 | Usar `page_break` apenas quando estritamente necessário. |
 
 ---
 
-## 3. Catálogo de Componentes Semânticos Permitidos
+## 4. Diretrizes para Diagramas `architecture_v2` (ELK + Rough.js)
 
-Ao redigir o conteúdo técnico dentro do `<main>`, utilize os seguintes componentes:
-
-### 3.1. Callouts de Destaque
-```html
-<div class="callout callout-info">
-  <strong>Título do Alerta:</strong> Descrição clara e concisa do aviso técnico.
-</div>
-```
-- **Variantes permitidas:** `callout-info` (azul), `callout-warn` (âmbar), `callout-danger` (vermelho), `callout-success` (verde).
-
-### 3.2. Cards de Comparativo e Destaque
-```html
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-  <div class="card border-l-4 border-l-sky-500">
-    <h4 class="font-bold text-slate-900">Card 1</h4>
-    <p class="text-xs text-slate-600 mt-1">Texto breve e direto.</p>
-  </div>
-</div>
-```
-
-### 3.3. Linha do Tempo Cronológica (`.timeline`)
-```html
-<div class="timeline">
-  <div class="timeline-item">
-    <div class="timeline-dot"></div>
-    <div class="flex items-center gap-2 mb-1">
-      <span class="font-bold text-slate-900 text-sm">DD/MM/AAAA</span>
-      <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Status</span>
-    </div>
-    <p class="text-xs text-slate-600">Descrição dos fatos e decisões tomadas.</p>
-  </div>
-</div>
-```
-
-### 3.4. Tabelas Corporativas
-Sempre estruture dados tabulares com `<table>`, `<thead>`, `<tbody>` e linhas zebradas nativas. O design system aplica bordas sutis e fundo `bg-slate-50` no cabeçalho automaticamente.
-
-### 3.5. Diagramas Mermaid.js Anti-Distorção
-```html
-<div class="mermaid-wrapper">
-  <div class="mermaid">
-flowchart LR
-  A["Passo 1<br/>Entrada"] -->|"Rótulo"| B["Passo 2<br/>Saída"]
-  </div>
-</div>
-```
-- **Regras Críticas**:
-  1. Envolva sempre rótulos em aspas duplas: `A["Texto"]`.
-  2. NUNCA use tags HTML de negrito (`<b>`, `<strong>`) dentro de nós do Mermaid.
-  3. Mantenha diagramas contidos (< 280px de altura) e evite ramificações em árvore com 4+ colunas paralelas em `flowchart TD`.
+1. Use `role` semântico da paleta **60-30-10**: `actor` (neutro), `core` (azul), `data` (verde, `shape: "cylinder"`), `event` (âmbar), `security` (vermelho).
+2. Agrupe componentes relacionados dentro de contêineres usando `children` (máximo 2 níveis de aninhamento por figura).
+3. Para fluxos com muitas etapas em série, defina `direction: "DOWN"` e `hierarchy: "separate"` com sub-contêineres `direction: "RIGHT"` para manter o diagrama legível na largura A4 (`<= 860px`).
+4. Para fluxos síncronos use aresta padrão; para eventos/assíncrono use `style: "dashed"`.
 
 ---
 
-## 4. Tabela Anti-Racionalização para Agentes de IA
+## 5. Tabela Anti-Racionalização para Agentes de IA
 
-| Desculpa / Racionalização do Agente | Realidade / Diretriz Rígida |
+| Desculpa / Racionalização | Realidade / Diretriz Rígida |
 | :--- | :--- |
-| *"É só uma página simples, posso gerar o HTML rápido com write_to_file."* | **PROIBIDO.** O gerador `scripts/novo_documento.py` leva 1 segundo e garante 100% de conformidade de CSS, fontes e metadados. |
-| *"Achei que ficava mais moderno colocar um card cinza com rounded-xl ao redor da página."* | **PROIBIDO.** O padrão oficial do Knowledge OS é folha editorial contínua branca. Cards são componentes internos dentro de seções, nunca wrappers externos da página. |
-| *"Vou omitir a grade de metadados em 4 colunas porque o documento é curto."* | **PROIBIDO.** Todos os documentos corporativos exigem a grade formal de cabeçalho (`Data`, `Autor`, `Contexto`, `Versão`). |
-| *"O PDF compilou sem erro no Playwright, então está aprovado."* | **FALSO.** Compilar o PDF apenas valida sintaxe; a conformidade visual exige o cumprimento estrito do DOM especificado na anatomia do Design System. |
-
----
-
-## 5. Protocolo de Inspeção e Validação Final
-
-Após criar e redigir o documento:
-1. Valide a conformidade estrutural do DOM e quebras de página:
-   ```bash
-   python scripts/gerar_pdf.py "caminho/do/documento.html" --check-only
-   ```
-2. Compile o PDF oficial:
-   ```bash
-   python scripts/gerar_pdf.py "caminho/do/documento.html"
-   ```
-3. Sincronize o catálogo mestre de organização:
-   ```bash
-   python scripts/gerar_organization.py --write
-   ```
+| *"Vou escrever um HTML rápido na mão com `write_file`."* | **PROIBIDO.** Crie o YAML e compile com `scripts/compilar_relatorio.py`. |
+| *"Vou usar Mermaid para este diagrama de arquitetura."* | **EVITE em novos docs.** Use `architecture_v2` (`ELK.js + Rough.js`) ou `diagram_cascade`. |
+| *"O PDF gerou, então não preciso olhar a auditoria."* | **FALSO.** Verifique `[AUDITORIA]` (`Overflow=False`, `SVGsVazios=0`, `Erros=0`). |

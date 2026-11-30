@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Knowledge OS — Design System v3 (Editorial Swiss-Tech)
+   Tokens Fundamentais: Tipografia, Neutros Zinc, Semântica, Espaçamento
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* Tipografia */
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Escala Tipográfica */
+    --text-2xs: 0.6875rem;   /* 11px */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.8125rem;    /* 13px */
+    --text-base: 0.9375rem;  /* 15px */
+    --text-lead: 1.0625rem;  /* 17px */
+    --text-h4: 1rem;         /* 16px */
+    --text-h3: 1.1875rem;    /* 19px */
+    --text-h2: 1.4375rem;    /* 23px */
+    --text-h1: 2rem;         /* 32px */
+
+    /* Altura de Linha */
+    --leading-tight: 1.2;
+    --leading-snug: 1.35;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.7;
+
+    /* Paleta Neutra (Zinc Editorial) */
+    --surface-page: #ffffff;
+    --surface-subtle: #fafafa;
+    --surface-muted: #f4f4f5;
+    --surface-elevated: #ffffff;
+    --surface-code: #09090b;
+
+    --ink-primary: #09090b;
+    --ink-secondary: #3f3f46;
+    --ink-muted: #71717a;
+    --ink-subtle: #a1a1aa;
+    --ink-inverse: #fafafa;
+
+    --border-subtle: #e4e4e7;
+    --border-strong: #d4d4d8;
+
+    /* Cores Semânticas */
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+    --info-text: #075985;
+    --info-dot: #0284c7;
+
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --success-text: #166534;
+    --success-dot: #16a34a;
+
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+    --warning-text: #92400e;
+    --warning-dot: #d97706;
+
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #991b1b;
+    --danger-dot: #dc2626;
+
+    /* Raios */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Sombras Sutis */
+    --shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
+    --shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.06), 0 1px 2px -1px rgba(9, 9, 11, 0.04);
+
+    /* Espaçamento e Ritmo Editorial (Densidade Padrão) */
+    --space-section: 2.5rem;
+    --space-block: 1.25rem;
+    --space-gap: 1rem;
+    --pad-card: 1.125rem;
+    --pad-cell-y: 0.625rem;
+    --pad-cell-x: 0.875rem;
+    --page-max-width: 920px;
+    --page-pad-x: 2.5rem;
+    --page-pad-y: 2.75rem;
+  }
+
+  /* Modo Compacto: Maior densidade informacional para tabelas e checklists */
+  [data-density="compact"] {
+    --text-base: 0.875rem;
+    --text-lead: 0.9375rem;
+    --text-h2: 1.25rem;
+    --text-h1: 1.75rem;
+    --space-section: 1.75rem;
+    --space-block: 0.875rem;
+    --space-gap: 0.75rem;
+    --pad-card: 0.875rem;
+    --pad-cell-y: 0.4375rem;
+    --pad-cell-x: 0.625rem;
+  }
+
+  /* Modo Executivo: Respiro editorial amplo para diretoria e clientes */
+  [data-density="executive"] {
+    --text-base: 0.96875rem;
+    --text-lead: 1.125rem;
+    --text-h2: 1.5625rem;
+    --text-h1: 2.25rem;
+    --space-section: 3rem;
+    --space-block: 1.5rem;
+    --space-gap: 1.25rem;
+    --pad-card: 1.375rem;
+    --pad-cell-y: 0.75rem;
+    --pad-cell-x: 1rem;
+  }
+}

@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Knowledge OS — Design System v3
+   Temas Multi-Marca via Custom Properties ([data-theme])
+   ========================================================================== */
+
+@layer tokens {
+  :root,
+  [data-theme="knowledge-os"] {
+    --brand-accent: #2563eb;
+    --brand-accent-soft: #eff6ff;
+    --brand-accent-border: #bfdbfe;
+    --brand-accent-ink: #1d4ed8;
+    --brand-name: "Knowledge OS";
+  }
+
+  [data-theme="join4"] {
+    --brand-accent: #0369a1;
+    --brand-accent-soft: #f0f9ff;
+    --brand-accent-border: #bae6fd;
+    --brand-accent-ink: #075985;
+    --brand-name: "Join4";
+  }
+
+  [data-theme="triade"] {
+    --brand-accent: #0f766e;
+    --brand-accent-soft: #f0fdfa;
+    --brand-accent-border: #99f6e4;
+    --brand-accent-ink: #115e59;
+    --brand-name: "Tríade";
+  }
+
+  [data-theme="atlantica"] {
+    --brand-accent: #1e3a8a;
+    --brand-accent-soft: #eef2ff;
+    --brand-accent-border: #c7d2fe;
+    --brand-accent-ink: #1e3a8a;
+    --brand-name: "Atlântica";
+  }
+
+  [data-theme="studio-kustom"] {
+    --brand-accent: #7c3aed;
+    --brand-accent-soft: #f5f3ff;
+    --brand-accent-border: #ddd6fe;
+    --brand-accent-ink: #6d28d9;
+    --brand-name: "Studio Kustom";
+  }
+
+  [data-theme="rpg"] {
+    --brand-accent: #b91c1c;
+    --brand-accent-soft: #fef2f2;
+    --brand-accent-border: #fecaca;
+    --brand-accent-ink: #991b1b;
+    --brand-name: "Sistema Ordem 2";
+  }
+}

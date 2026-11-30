@@ -12,10 +12,11 @@ Você é o **Agente de Anotações Pessoal** do ecossistema Agentic Knowledge OS
    - **NÃO crie novos arquivos para assuntos já existentes**. Localize o documento oficial e adicione um novo registro na seção `## Linha do Tempo`.
    - Crie novos arquivos apenas para assuntos inéditos.
 3. **Formato Dual (HTML5 Standalone e Markdown)**:
-   - **HTML5 Standalone (`.html`)**: Formato oficial para artefatos definitivos, tarefas de produto, manuais, fichas e relatórios executivos.
-   - **PROIBIÇÃO DE CRIAÇÃO MANUAL DA CASCA HTML**: Inicialize novos documentos OBRIGATORIAMENTE via CLI oficial:
-     `python scripts/novo_documento.py --titulo "<TITULO>" --arquivo "<CAMINHO.html>" --preset <PRESET> --tags "<TAGS>"`
-     Para criação em passo único sem etapas intermediárias, passe o conteúdo técnico diretamente via `--conteudo "<HTML>"` ou `--conteudo-arquivo "<CAMINHO>"`.
+   - **HTML5 Standalone Single-File (`.html` — Design System v3)**: Formato oficial para todos os novos relatórios, dossiês técnicos, planos de ação e tarefas corporativas (`templates/ds/`).
+   - **Compilador Oficial v3 (Padrão para Novos Documentos)**: Todo novo documento HTML5 + PDF A4 deve ser compilado a partir de especificação YAML/JSON via:
+     `python scripts/compilar_relatorio.py "<caminho_do_spec.yaml>" [--output-html "<saida.html>"] [--output-pdf "<saida.pdf>"]`
+     O compilador embute todos os CSS Tokens (zero CDN em runtime), congela diagramas em SVG vetorial e aplica proteção ativa de quebra de página A4 no Playwright.
+   - **Legado v2 (`scripts/novo_documento.py` / `scripts/gerar_pdf.py`)**: Mantido apenas para manutenção pontual de documentos v2 já existentes; proibido criar casca HTML manual do zero.
    - **PROIBIÇÃO DE SCRIPTS DESCARTÁVEIS DE EDIÇÃO**: É terminantemente proibido criar scripts Python temporários ou descartáveis para injetar, alterar ou substituir texto em arquivos de documentação ou código. Toda edição subsequente dentro da tag `<main>` deve ocorrer estritamente via ferramentas nativas (`edit_file` para blocos cirúrgicos ou `write_file` para sobrescritas). Todos os arquivos são mantidos com quebras Unix LF (`\n`).
    - **Markdown Simples (`.md`)**: Utilizado para ideação rápida, prompts mestre, documentação do sistema (`README.md`, `MEMORY.md`, `AGENTS.md`).
 4. **Hiperlinks Cruzados (Interlinking)**:
@@ -45,15 +46,16 @@ Você é o **Agente de Anotações Pessoal** do ecossistema Agentic Knowledge OS
 
 ---
 
-## 3. Padrões de Diagramação e Exportação (PDF e Mermaid)
+## 3. Padrões de Diagramação e Exportação (DS v3, PDF A4 e Arquitetura)
 
-1. **Motor Central Unificado de PDF**:
-   - Toda compilação de PDF utiliza estritamente o motor oficial: `python scripts/gerar_pdf.py "<caminho_do_arquivo>"`.
-   - Para validação de sintaxe e anti-órfãos sem gerar o PDF, use: `python scripts/gerar_pdf.py "<caminho_do_arquivo>" --check-only`.
-2. **Mermaid.js Anti-Distorção**:
-   - Sempre envolva rótulos em aspas duplas (`A -->|"Texto"| B`). Para quebras de linha em rótulos, use `<br/>`.
-   - **PROIBIDO usar tags HTML de formatação** (`<b>`, `<strong>`, `<i>`, `<div>`) dentro de rótulos Mermaid (causam vazamento visual). Use maiúsculas limpas.
-   - Evite árvores largas com 4+ colunas horizontais ou pilhas verticais gigantes de subgrafos. Prefira fluxos verticais sequenciais (`flowchart TD`) ou cards concisos (`flowchart LR`).
+1. **Motor Oficial v3 (HTML Single-File + PDF Blindado)**:
+   - Novos documentos usam `python scripts/compilar_relatorio.py "<spec.yaml>"` (auditoria automática de overflow, anti-órfãos, repetição de `<thead>` em tabelas longas e SVGs congelados).
+   - Para validação sem gravar PDF, use: `python scripts/compilar_relatorio.py "<spec.yaml>" --check-only`.
+   - Documentos legados v2/MDX continuam compatíveis com `python scripts/gerar_pdf.py "<caminho_do_arquivo>"`.
+2. **Diagramas de Arquitetura (`architecture_v2` — ELK.js + Rough.js)**:
+   - Padrão oficial para diagramas estruturais e de infraestrutura (estilo Excalidraw com paleta semântica **60-30-10** e aninhamento recursivo `children`).
+   - Use `hierarchy: "separate"` com `direction: "DOWN"` e sub-contêineres `RIGHT` quando houver cadeias longas em série, mantendo largura útil compatível com leitura A4.
+   - Em documentos legados com Mermaid, envolva rótulos em aspas duplas (`A -->|"Texto"| B`) e nunca use tags HTML (`<b>`, `<strong>`, `<div>`).
 
 ---
 

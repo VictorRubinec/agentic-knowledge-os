@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="knowledge-os" data-density="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showroom Design System v3 — Knowledge OS</title>
+
+  <!-- Fontes progressivas (com fallback seguro para modo offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+
+  <!-- Arquitetura CSS Modular (Zero CDN de layout) -->
+  <link rel="stylesheet" href="tokens/base.css">
+  <link rel="stylesheet" href="tokens/themes.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/print.css">
+</head>
+<body>
+
+  <!-- Barra de Controle do Showroom (oculta na impressão) -->
+  <div class="showroom-toolbar no-print">
+    <div class="showroom-brand">
+      <span class="ds-kicker-dot"></span>
+      <span>Design System v3 • Showroom</span>
+      <span class="ds-badge ds-badge--accent" id="active-theme-badge">Knowledge OS</span>
+    </div>
+
+    <nav class="showroom-nav" aria-label="Navegação do Showroom">
+      <a href="#tokens">Tokens</a>
+      <a href="#atomos">Átomos</a>
+      <a href="#moleculas">Moléculas</a>
+      <a href="#organismos">Organismos</a>
+    </nav>
+
+    <div class="showroom-controls">
+      <label class="ds-cluster" style="gap: 0.375rem; font-size: 12px; color: var(--ink-muted);">
+        <span>Tema</span>
+        <select class="showroom-select" id="theme-select" aria-label="Selecionar tema">
+          <option value="knowledge-os">Knowledge OS (Azul)</option>
+          <option value="join4">Join4 (Corporativo)</option>
+          <option value="triade">Tríade (Teal)</option>
+          <option value="atlantica">Atlântica (Índigo)</option>
+          <option value="studio-kustom">Studio Kustom (Violeta)</option>
+          <option value="rpg">Ordem 2 RPG (Carmim)</option>
+        </select>
+      </label>
+
+      <label class="ds-cluster" style="gap: 0.375rem; font-size: 12px; color: var(--ink-muted);">
+        <span>Densidade</span>
+        <select class="showroom-select" id="density-select" aria-label="Selecionar densidade">
+          <option value="default">Padrão</option>
+          <option value="compact">Compacta</option>
+          <option value="executive">Executiva</option>
+        </select>
+      </label>
+
+      <button type="button" class="showroom-btn" onclick="window.print()">
+        <svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Imprimir / PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Página Editorial -->
+  <main class="ds-page">
+
+    <!-- Cabeçalho de Abertura do Showroom -->
+    <header class="ds-header-editorial">
+      <div class="ds-header-top">
+        <span class="ds-kicker">
+          <span class="ds-kicker-dot"></span>
+          <span>Arquitetura Documental • Especificação v3.0</span>
+        </span>
+        <span class="ds-badge ds-badge--success">
+          <span class="ds-badge-dot"></span>
+          <span>Protótipo Interativo</span>
+        </span>
+      </div>
+
+      <h1>Design System Editorial Swiss-Tech</h1>
+      <p class="ds-lead">
+        Catálogo completo de tokens, átomos, moléculas e organismos projetados para relatórios técnicos, dossiês de produto e entregáveis executivos em HTML5 single-file e impressão A4.
+      </p>
+
+      <div class="ds-meta-strip">
+        <div class="ds-meta-item">
+          <span class="ds-meta-label">Versão da Especificação</span>
+          <span class="ds-meta-value">v3.0.0-alpha</span>
+        </div>
+        <div class="ds-meta-item">
+          <span class="ds-meta-label">Arquitetura</span>
+          <span class="ds-meta-value">CSS Tokens + Atomic UI</span>
+        </div>
+        <div class="ds-meta-item">
+          <span class="ds-meta-label">Dependência Runtime</span>
+          <span class="ds-meta-value">Zero CDN (Offline-Safe)</span>
+        </div>
+        <div class="ds-meta-item">
+          <span class="ds-meta-label">Alvo de Saída</span>
+          <span class="ds-meta-value">Web + A4 Retrato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         SEÇÃO 1: TOKENS & TIPOGRAFIA
+         ==================================================================== -->
+    <section class="ds-section" id="tokens">
+      <h2>1. Tokens Visuais &amp; Tipografia</h2>
+      <p>
+        A hierarquia visual apoia-se em neutros nítidos da escala Zinc, superfícies brancas com bordas hairline e uma única cor de acento controlada por atributo <code class="ds-code-inline">data-theme</code>.
+      </p>
+
+      <div class="ds-subsection-label">Paleta Neutra &amp; Acento do Tema Ativo</div>
+      <div class="showroom-swatch-grid">
+        <div class="showroom-swatch">
+          <div class="showroom-swatch-color" style="background: var(--ink-primary);"></div>
+          <div class="showroom-swatch-info">
+            <span class="showroom-swatch-name">Ink Primary</span>
+            <span class="showroom-swatch-token">--ink-primary</span>
+          </div>
+        </div>
+        <div class="showroom-swatch">
+          <div class="showroom-swatch-color" style="background: var(--ink-secondary);"></div>
+          <div class="showroom-swatch-info">
+            <span class="showroom-swatch-name">Ink Secondary</span>
+            <span class="showroom-swatch-token">--ink-secondary</span>
+          </div>
+        </div>
+        <div class="showroom-swatch">
+          <div class="showroom-swatch-color" style="background: var(--surface-subtle);"></div>
+          <div class="showroom-swatch-info">
+            <span class="showroom-swatch-name">Surface Subtle</span>
+            <span class="showroom-swatch-token">--surface-subtle</span>
+          </div>
+        </div>
+        <div class="showroom-swatch">
+          <div class="showroom-swatch-color" style="background: var(--border-subtle);"></div>
+          <div class="showroom-swatch-info">
+            <span class="showroom-swatch-name">Border Hairline</span>
+            <span class="showroom-swatch-token">--border-subtle</span>
+          </div>
+        </div>
+        <div class="showroom-swatch">
+          <div class="showroom-swatch-color" style="background: var(--brand-accent);"></div>
+          <div class="showroom-swatch-info">
+            <span class="showroom-swatch-name">Brand Accent</span>
+            <span class="showroom-swatch-token">--brand-accent</span>
+          </div>
+        </div>
+        <div class="showroom-swatch">
+          <div class="showroom-swatch-color" style="background: var(--brand-accent-soft);"></div>
+          <div class="showroom-swatch-info">
+            <span class="showroom-swatch-name">Brand Soft</span>
+            <span class="showroom-swatch-token">--brand-accent-soft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Cores Semânticas</div>
+      <div class="ds-grid-4">
+        <div class="ds-card" style="background: var(--info-bg); border-color: var(--info-border);">
+          <div class="ds-cluster" style="justify-content: space-between;">
+            <strong style="color: var(--info-text); font-size: 13px;">Info</strong>
+            <span class="ds-badge ds-badge--info"><span class="ds-badge-dot"></span>Informativo</span>
+          </div>
+          <p style="font-size: 11px; color: var(--info-text); margin-top: 6px; margin-bottom: 0;">Contexto técnico e notas.</p>
+        </div>
+        <div class="ds-card" style="background: var(--success-bg); border-color: var(--success-border);">
+          <div class="ds-cluster" style="justify-content: space-between;">
+            <strong style="color: var(--success-text); font-size: 13px;">Success</strong>
+            <span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Homologado</span>
+          </div>
+          <p style="font-size: 11px; color: var(--success-text); margin-top: 6px; margin-bottom: 0;">Metas atingidas e aprovações.</p>
+        </div>
+        <div class="ds-card" style="background: var(--warning-bg); border-color: var(--warning-border);">
+          <div class="ds-cluster" style="justify-content: space-between;">
+            <strong style="color: var(--warning-text); font-size: 13px;">Warning</strong>
+            <span class="ds-badge ds-badge--warning"><span class="ds-badge-dot"></span>Atenção</span>
+          </div>
+          <p style="font-size: 11px; color: var(--warning-text); margin-top: 6px; margin-bottom: 0;">Riscos moderados e prazos.</p>
+        </div>
+        <div class="ds-card" style="background: var(--danger-bg); border-color: var(--danger-border);">
+          <div class="ds-cluster" style="justify-content: space-between;">
+            <strong style="color: var(--danger-text); font-size: 13px;">Danger</strong>
+            <span class="ds-badge ds-badge--danger"><span class="ds-badge-dot"></span>Crítico</span>
+          </div>
+          <p style="font-size: 11px; color: var(--danger-text); margin-top: 6px; margin-bottom: 0;">Bloqueios e regressões.</p>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Escala Tipográfica &amp; Alinhamento Tabular</div>
+      <div class="ds-grid-2">
+        <div class="ds-card">
+          <div style="font-family: var(--font-display); font-size: var(--text-h2); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem;">
+            Título de Seção H2
+          </div>
+          <div style="font-family: var(--font-display); font-size: var(--text-h3); font-weight: 600; margin-bottom: 0.375rem;">
+            Subtítulo de Bloco H3
+          </div>
+          <p style="font-size: var(--text-sm); margin-bottom: 0.5rem;">
+            Corpo editorial em Inter com altura de linha confortável para leitura contínua em tela e papel A4.
+          </p>
+          <span class="ds-mono" style="font-size: 12px; color: var(--ink-muted);">
+            JetBrains Mono • ID-2026-ETL-004
+          </span>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Comparativo Tabular-Nums</div>
+          <div class="ds-stack" style="gap: 0.375rem; font-size: 14px;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--surface-muted); padding-bottom: 4px;">
+              <span class="ds-muted">Receita Recorrente (MRR)</span>
+              <span class="ds-num" style="font-weight: 700;">R$ 148.920,00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--surface-muted); padding-bottom: 4px;">
+              <span class="ds-muted">Economia Operacional</span>
+              <span class="ds-num" style="font-weight: 700;">R$ 14.510,50</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span class="ds-muted">Disponibilidade (SLA)</span>
+              <span class="ds-num" style="font-weight: 700;">99,98%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEÇÃO 2: ÁTOMOS
+         ==================================================================== -->
+    <section class="ds-section" id="atomos">
+      <h2>2. Átomos</h2>
+      <p>
+        Elementos indivisíveis de interface com semântica clara, zero dependência de imagens externas e alinhamento consistente em tabelas e cartões.
+      </p>
+
+      <div class="ds-grid-2">
+        <div class="ds-card ds-stack">
+          <div>
+            <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Badges de Status</div>
+            <div class="ds-cluster">
+              <span class="ds-badge ds-badge--neutral"><span class="ds-badge-dot"></span>Rascunho</span>
+              <span class="ds-badge ds-badge--accent"><span class="ds-badge-dot"></span>Em Execução</span>
+              <span class="ds-badge ds-badge--info"><span class="ds-badge-dot"></span>Em Revisão</span>
+              <span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Homologado</span>
+              <span class="ds-badge ds-badge--warning"><span class="ds-badge-dot"></span>Risco</span>
+              <span class="ds-badge ds-badge--danger"><span class="ds-badge-dot"></span>Bloqueado</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Tags &amp; Deltas</div>
+            <div class="ds-cluster">
+              <span class="ds-tag">Python 3.13</span>
+              <span class="ds-tag">Playwright</span>
+              <span class="ds-tag">ETL</span>
+              <span class="ds-delta ds-delta--up">
+                <svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                +14,2%
+              </span>
+              <span class="ds-delta ds-delta--down">
+                <svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                -3,8%
+              </span>
+              <span class="ds-delta ds-delta--flat">0,0%</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Código Inline &amp; Atalhos</div>
+            <div class="ds-cluster">
+              <code class="ds-code-inline">scripts/gerar_pdf.py</code>
+              <code class="ds-code-inline">--check-only</code>
+              <kbd class="ds-kbd">Ctrl</kbd>
+              <span class="ds-muted" style="font-size: 12px;">+</span>
+              <kbd class="ds-kbd">P</kbd>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-card ds-stack">
+          <div>
+            <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Responsáveis (Owners)</div>
+            <div class="ds-cluster" style="gap: 1rem;">
+              <span class="ds-owner"><span class="ds-avatar">VR</span>Victor Rubinec</span>
+              <span class="ds-owner"><span class="ds-avatar">DO</span>David Oliveira</span>
+              <span class="ds-owner"><span class="ds-avatar">EN</span>Engenharia</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Barras de Progresso</div>
+            <div class="ds-stack" style="gap: 0.5rem;">
+              <div class="ds-progress">
+                <div class="ds-progress-track"><div class="ds-progress-fill" style="width: 78%;"></div></div>
+                <span class="ds-progress-label">78%</span>
+              </div>
+              <div class="ds-progress">
+                <div class="ds-progress-track"><div class="ds-progress-fill ds-progress-fill--success" style="width: 100%;"></div></div>
+                <span class="ds-progress-label">100%</span>
+              </div>
+              <div class="ds-progress">
+                <div class="ds-progress-track"><div class="ds-progress-fill ds-progress-fill--warning" style="width: 42%;"></div></div>
+                <span class="ds-progress-label">42%</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ds-kpi-label" style="margin-bottom: 0.5rem;">Checklist Vetorial</div>
+            <ul class="ds-checklist">
+              <li class="ds-check ds-check--done">
+                <span class="ds-check-box ds-check-box--done">
+                  <svg class="ds-icon" style="width: 11px; height: 11px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="ds-check-text">Remover dependência de Play CDN do Tailwind</span>
+              </li>
+              <li class="ds-check">
+                <span class="ds-check-box ds-check-box--todo"></span>
+                <span class="ds-check-text">Implementar auditoria anti-quebra no Playwright</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-divider-labeled">Divisor com Rótulo • Ícones SVG Inline (Lucide)</div>
+
+      <div class="showroom-icon-grid">
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>check</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>info</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>alert</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>shield</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>layers</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>clock</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>code</span>
+        </div>
+        <div class="showroom-icon-tile">
+          <svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          <span>file</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEÇÃO 3: MOLÉCULAS
+         ==================================================================== -->
+    <section class="ds-section" id="moleculas">
+      <h2>3. Moléculas</h2>
+      <p>
+        Combinações funcionais de átomos para comunicar métricas, alertas, especificações técnicas e decisões arquiteturais.
+      </p>
+
+      <div class="ds-subsection-label">KPI Cards com Sparklines SVG</div>
+      <div class="ds-grid-4">
+        <div class="ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Entregas no Ciclo</span>
+          </div>
+          <div class="ds-kpi-main">
+            <span class="ds-kpi-value">18</span>
+            <svg class="ds-kpi-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <polyline fill="none" stroke="var(--brand-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,20 14,16 26,18 38,10 50,11 62,4"></polyline>
+            </svg>
+          </div>
+          <div class="ds-kpi-foot">
+            <span class="ds-delta ds-delta--up">+20%</span>
+            <span>Meta: 15</span>
+          </div>
+        </div>
+
+        <div class="ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">SLA Operacional</span>
+          </div>
+          <div class="ds-kpi-main">
+            <span class="ds-kpi-value">99,94%</span>
+            <svg class="ds-kpi-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <polyline fill="none" stroke="var(--success-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,10 14,9 26,11 38,8 50,6 62,5"></polyline>
+            </svg>
+          </div>
+          <div class="ds-kpi-foot">
+            <span class="ds-delta ds-delta--up">+0,4%</span>
+            <span>Alvo: 99,5%</span>
+          </div>
+        </div>
+
+        <div class="ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Incidentes Abertos</span>
+          </div>
+          <div class="ds-kpi-main">
+            <span class="ds-kpi-value">1</span>
+            <svg class="ds-kpi-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <polyline fill="none" stroke="var(--warning-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,5 14,8 26,14 38,12 50,18 62,19"></polyline>
+            </svg>
+          </div>
+          <div class="ds-kpi-foot">
+            <span class="ds-delta ds-delta--up">-75%</span>
+            <span>Anterior: 4</span>
+          </div>
+        </div>
+
+        <div class="ds-kpi">
+          <div class="ds-kpi-top">
+            <span class="ds-kpi-label">Economia Direta</span>
+          </div>
+          <div class="ds-kpi-main">
+            <span class="ds-kpi-value">R$ 22,4k</span>
+            <svg class="ds-kpi-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <polyline fill="none" stroke="var(--brand-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,21 14,19 26,15 38,14 50,9 62,4"></polyline>
+            </svg>
+          </div>
+          <div class="ds-kpi-foot">
+            <span class="ds-delta ds-delta--up">+R$ 4,2k</span>
+            <span>Trimestre</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Callouts Editoriais</div>
+      <div class="ds-grid-2">
+        <div class="ds-callout ds-callout--info" style="margin: 0;">
+          <svg class="ds-icon ds-callout-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <div class="ds-callout-body">
+            <span class="ds-callout-title">Arquitetura Single-File</span>
+            O build final injeta os tokens e estilos compilados diretamente no HTML para portabilidade total.
+          </div>
+        </div>
+
+        <div class="ds-callout ds-callout--success" style="margin: 0;">
+          <svg class="ds-icon ds-callout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <div class="ds-callout-body">
+            <span class="ds-callout-title">Homologação Concluída</span>
+            Todos os testes de regressão visual e impressão A4 passaram sem overflow horizontal.
+          </div>
+        </div>
+
+        <div class="ds-callout ds-callout--warning" style="margin: 0;">
+          <svg class="ds-icon ds-callout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <div class="ds-callout-body">
+            <span class="ds-callout-title">Atenção à Quebra de Página</span>
+            Evite aplicar <code class="ds-code-inline">break-inside: avoid</code> em contêineres com mais de 40% da altura da folha A4.
+          </div>
+        </div>
+
+        <div class="ds-callout ds-callout--danger" style="margin: 0;">
+          <svg class="ds-icon ds-callout-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+          <div class="ds-callout-body">
+            <span class="ds-callout-title">Padrão Descontinuado</span>
+            O carregamento de Tailwind Play CDN em tempo de execução está bloqueado a partir da v3.
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Decision Box, Key-Value Grid &amp; Stat Bar</div>
+      <div class="ds-stack">
+        <div class="ds-decision">
+          <div class="ds-decision-head">
+            <span class="ds-decision-title">ADR-014: Adoção de CSS Custom Properties + Jinja2 Macros</span>
+            <span class="ds-badge ds-badge--accent"><span class="ds-badge-dot"></span>Decisão Aprovada</span>
+          </div>
+          <div class="ds-decision-body">
+            Substituir a concatenação de strings HTML em Python por macros Jinja2 tipadas e CSS modular sem dependências externas de runtime.
+            <div class="ds-decision-rationale">
+              Justificativa: elimina 100% das falhas de carregamento offline no Playwright, reduz o tamanho final do artefato e permite troca instantânea de marca via atributo <code class="ds-code-inline">data-theme</code>.
+            </div>
+          </div>
+          <div class="ds-decision-foot">
+            <span>Responsável: Victor Rubinec</span>
+            <span>Data: 30/11/2026</span>
+          </div>
+        </div>
+
+        <div class="ds-kv-grid">
+          <div class="ds-kv-item">
+            <span class="ds-kv-key">Motor de Renderização</span>
+            <span class="ds-kv-val">Playwright Chromium</span>
+          </div>
+          <div class="ds-kv-item">
+            <span class="ds-kv-key">Formato de Papel</span>
+            <span class="ds-kv-val">A4 Retrato (210 × 297 mm)</span>
+          </div>
+          <div class="ds-kv-item">
+            <span class="ds-kv-key">Margens Padrão</span>
+            <span class="ds-kv-val">14mm / 14mm / 16mm / 14mm</span>
+          </div>
+          <div class="ds-kv-item">
+            <span class="ds-kv-key">Peso do Bundle CSS</span>
+            <span class="ds-kv-val">~14 KB (não minificado)</span>
+          </div>
+        </div>
+
+        <div class="ds-stat-bar">
+          <div class="ds-stat-item">
+            <span class="ds-stat-val">5</span>
+            <span class="ds-stat-lbl">Arquivos CSS Modulares</span>
+          </div>
+          <div class="ds-stat-item">
+            <span class="ds-stat-val">6</span>
+            <span class="ds-stat-lbl">Temas Multi-Marca</span>
+          </div>
+          <div class="ds-stat-item">
+            <span class="ds-stat-val">3</span>
+            <span class="ds-stat-lbl">Modos de Densidade</span>
+          </div>
+          <div class="ds-stat-item">
+            <span class="ds-stat-val">0</span>
+            <span class="ds-stat-lbl">Scripts de Layout Externos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Bloco de Código</div>
+      <div class="ds-code-block">
+        <div class="ds-code-head">
+          <span>scripts/compilar_relatorio.py</span>
+          <span>Python</span>
+        </div>
+        <pre class="ds-code-pre"><code>def render_report(template_name: str, context: dict, theme: str = "join4") -&gt; str:
+    """Compila relatório HTML5 single-file com CSS tokens embutidos."""
+    html = env.get_template(template_name).render(**context, theme=theme)
+    return inline_design_system_css(html)</code></pre>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEÇÃO 4: ORGANISMOS
+         ==================================================================== -->
+    <section class="ds-section" id="organismos">
+      <h2>4. Organismos</h2>
+      <p>
+        Estruturas completas prontas para compor relatórios executivos, planos de ação, matrizes de risco e especificações técnicas.
+      </p>
+
+      <div class="ds-subsection-label">Variante de Cabeçalho Executivo / Cliente</div>
+      <div class="ds-header-executive">
+        <div class="ds-header-top">
+          <span class="ds-kicker">
+            <span class="ds-kicker-dot"></span>
+            <span>Relatório Executivo • Ciclo Novembro 2026</span>
+          </span>
+          <span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Aprovado</span>
+        </div>
+        <h1 style="font-size: 1.5rem;">Consolidação Operacional &amp; Governança CSC</h1>
+        <p class="ds-lead" style="font-size: 0.95rem;">
+          Apresentação de indicadores de eficiência, entregas homologadas no período e mapa de riscos para a diretoria executiva.
+        </p>
+        <div class="ds-meta-strip">
+          <div class="ds-meta-item">
+            <span class="ds-meta-label">Cliente</span>
+            <span class="ds-meta-value">Atlântica Hotels</span>
+          </div>
+          <div class="ds-meta-item">
+            <span class="ds-meta-label">Responsável</span>
+            <span class="ds-meta-value">Equipe Join4</span>
+          </div>
+          <div class="ds-meta-item">
+            <span class="ds-meta-label">Período</span>
+            <span class="ds-meta-value">01/11 — 30/11/2026</span>
+          </div>
+          <div class="ds-meta-item">
+            <span class="ds-meta-label">Classificação</span>
+            <span class="ds-meta-value">Uso Executivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Data Table Completa (Quebra Segura com Repetição de Cabeçalho)</div>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>Iniciativa</th>
+              <th>Responsável</th>
+              <th>Progresso</th>
+              <th>Status</th>
+              <th class="ds-num">Economia / Mês</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ds-table-title">ETL Conciliação Financeira</span>
+                <span class="ds-table-sub">Ingestão automática de extratos e batimento diário</span>
+              </td>
+              <td><span class="ds-owner"><span class="ds-avatar">VR</span>Victor R.</span></td>
+              <td>
+                <div class="ds-progress">
+                  <div class="ds-progress-track"><div class="ds-progress-fill ds-progress-fill--success" style="width: 100%;"></div></div>
+                  <span class="ds-progress-label">100%</span>
+                </div>
+              </td>
+              <td><span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Homologado</span></td>
+              <td class="ds-num" style="font-weight: 600;">R$ 8.400,00</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ds-table-title">Portal de Pendências CSC</span>
+                <span class="ds-table-sub">Painel de tratativa com rótulos de resposta</span>
+              </td>
+              <td><span class="ds-owner"><span class="ds-avatar">DO</span>David O.</span></td>
+              <td>
+                <div class="ds-progress">
+                  <div class="ds-progress-track"><div class="ds-progress-fill" style="width: 85%;"></div></div>
+                  <span class="ds-progress-label">85%</span>
+                </div>
+              </td>
+              <td><span class="ds-badge ds-badge--accent"><span class="ds-badge-dot"></span>Em Execução</span></td>
+              <td class="ds-num" style="font-weight: 600;">R$ 5.200,00</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ds-table-title">Apontamento Automático MyHours</span>
+                <span class="ds-table-sub">Sincronização de horas faturáveis via ClickUp</span>
+              </td>
+              <td><span class="ds-owner"><span class="ds-avatar">VR</span>Victor R.</span></td>
+              <td>
+                <div class="ds-progress">
+                  <div class="ds-progress-track"><div class="ds-progress-fill ds-progress-fill--success" style="width: 100%;"></div></div>
+                  <span class="ds-progress-label">100%</span>
+                </div>
+              </td>
+              <td><span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Homologado</span></td>
+              <td class="ds-num" style="font-weight: 600;">R$ 3.150,00</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ds-table-title">Pipeline de Relatórios PDF v3</span>
+                <span class="ds-table-sub">Motor atômico com validação de quebra A4</span>
+              </td>
+              <td><span class="ds-owner"><span class="ds-avatar">EN</span>Engenharia</span></td>
+              <td>
+                <div class="ds-progress">
+                  <div class="ds-progress-track"><div class="ds-progress-fill" style="width: 60%;"></div></div>
+                  <span class="ds-progress-label">60%</span>
+                </div>
+              </td>
+              <td><span class="ds-badge ds-badge--info"><span class="ds-badge-dot"></span>Em Revisão</span></td>
+              <td class="ds-num" style="font-weight: 600;">R$ 2.800,00</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ds-table-title">Migração Lakebase Postgres</span>
+                <span class="ds-table-sub">Branches isolados por ambiente de homologação</span>
+              </td>
+              <td><span class="ds-owner"><span class="ds-avatar">EN</span>Engenharia</span></td>
+              <td>
+                <div class="ds-progress">
+                  <div class="ds-progress-track"><div class="ds-progress-fill ds-progress-fill--warning" style="width: 45%;"></div></div>
+                  <span class="ds-progress-label">45%</span>
+                </div>
+              </td>
+              <td><span class="ds-badge ds-badge--warning"><span class="ds-badge-dot"></span>Atenção</span></td>
+              <td class="ds-num" style="font-weight: 600;">R$ 1.950,00</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="ds-table-title">Auditoria Design System Sites</span>
+                <span class="ds-table-sub">Extração automática de tokens e WCAG 2.2 AA</span>
+              </td>
+              <td><span class="ds-owner"><span class="ds-avatar">SK</span>Studio K.</span></td>
+              <td>
+                <div class="ds-progress">
+                  <div class="ds-progress-track"><div class="ds-progress-fill ds-progress-fill--success" style="width: 100%;"></div></div>
+                  <span class="ds-progress-label">100%</span>
+                </div>
+              </td>
+              <td><span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Homologado</span></td>
+              <td class="ds-num" style="font-weight: 600;">R$ 900,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ds-subsection-label">Comparison Grid: Sistema Atual v2 vs. Design System v3</div>
+      <div class="ds-comparison">
+        <div class="ds-comparison-col">
+          <div class="ds-comparison-head">
+            <span>Arquitetura Atual (v2)</span>
+            <span class="ds-badge ds-badge--neutral">Legado</span>
+          </div>
+          <ul class="ds-comparison-list">
+            <li>
+              <svg class="ds-icon" style="color: var(--danger-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span>CSS duplicado entre arquivo externo e bloco inline</span>
+            </li>
+            <li>
+              <svg class="ds-icon" style="color: var(--danger-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span>Dependência de Tailwind Play CDN em tempo de execução</span>
+            </li>
+            <li>
+              <svg class="ds-icon" style="color: var(--danger-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span>Tabelas bloqueando quebra de página com vãos brancos</span>
+            </li>
+            <li>
+              <svg class="ds-icon" style="color: var(--danger-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span>HTML montado manualmente com f-strings sem validação</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ds-comparison-col ds-comparison-col--highlight">
+          <div class="ds-comparison-head">
+            <span>Design System Atômico (v3)</span>
+            <span class="ds-badge ds-badge--accent">Proposto</span>
+          </div>
+          <ul class="ds-comparison-list">
+            <li>
+              <svg class="ds-icon" style="color: var(--success-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Fonte única em tokens CSS + build single-file portátil</span>
+            </li>
+            <li>
+              <svg class="ds-icon" style="color: var(--success-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Zero CDN de layout; renderização instantânea offline</span>
+            </li>
+            <li>
+              <svg class="ds-icon" style="color: var(--success-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Quebra de página blindada com repetição automática de thead</span>
+            </li>
+            <li>
+              <svg class="ds-icon" style="color: var(--success-dot); margin-top: 2px;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Macros Jinja2 reutilizáveis com temas multi-marca</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Plano de Ação &amp; Matriz de Riscos</div>
+      <div class="ds-grid-2">
+        <div class="ds-table-wrap" style="margin: 0;">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Entrega</th>
+                <th>Prazo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="ds-table-title">ACT-01 • Tokens &amp; Showroom</span>
+                  <span class="ds-table-sub">Base visual e componentes atômicos</span>
+                </td>
+                <td class="ds-tabular">30/11</td>
+                <td><span class="ds-badge ds-badge--success"><span class="ds-badge-dot"></span>Pronto</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="ds-table-title">ACT-02 • Macros Jinja2</span>
+                  <span class="ds-table-sub">Componentização e build single-file</span>
+                </td>
+                <td class="ds-tabular">04/12</td>
+                <td><span class="ds-badge ds-badge--accent"><span class="ds-badge-dot"></span>Próximo</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="ds-table-title">ACT-03 • Motor PDF Blindado</span>
+                  <span class="ds-table-sub">Auditoria DOM anti-overflow e A4</span>
+                </td>
+                <td class="ds-tabular">08/12</td>
+                <td><span class="ds-badge ds-badge--neutral"><span class="ds-badge-dot"></span>Planejado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ds-table-wrap" style="margin: 0;">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Risco</th>
+                <th>Nível</th>
+                <th>Mitigação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ds-table-title">Fonte externa offline</td>
+                <td><span class="ds-badge ds-badge--info"><span class="ds-badge-dot"></span>Baixo</span></td>
+                <td>Stack nativa Inter / Segoe UI</td>
+              </tr>
+              <tr>
+                <td class="ds-table-title">Tabela muito larga</td>
+                <td><span class="ds-badge ds-badge--warning"><span class="ds-badge-dot"></span>Médio</span></td>
+                <td>Check automático no Playwright</td>
+              </tr>
+              <tr>
+                <td class="ds-table-title">Diagrama gigante em A4</td>
+                <td><span class="ds-badge ds-badge--danger"><span class="ds-badge-dot"></span>Alto</span></td>
+                <td>Escala automática de SVG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Visualização de Dados (SVG Puro, Zero JS)</div>
+      <div class="ds-grid-2">
+        <div class="ds-chart-card">
+          <div class="ds-chart-head">
+            <span class="ds-chart-title">Economia por Frente de Automação</span>
+            <span class="ds-chart-sub">R$ mil / mês</span>
+          </div>
+          <div class="ds-bar-list">
+            <div class="ds-bar-row">
+              <span class="ds-bar-label">ETL Financeiro</span>
+              <svg class="ds-bar-svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0" y="0" width="200" height="10" rx="5" fill="var(--surface-muted)"></rect>
+                <rect x="0" y="0" width="168" height="10" rx="5" fill="var(--brand-accent)"></rect>
+              </svg>
+              <span class="ds-bar-value">8,4k</span>
+            </div>
+            <div class="ds-bar-row">
+              <span class="ds-bar-label">Portal CSC</span>
+              <svg class="ds-bar-svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0" y="0" width="200" height="10" rx="5" fill="var(--surface-muted)"></rect>
+                <rect x="0" y="0" width="104" height="10" rx="5" fill="var(--brand-accent)"></rect>
+              </svg>
+              <span class="ds-bar-value">5,2k</span>
+            </div>
+            <div class="ds-bar-row">
+              <span class="ds-bar-label">Sync MyHours</span>
+              <svg class="ds-bar-svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0" y="0" width="200" height="10" rx="5" fill="var(--surface-muted)"></rect>
+                <rect x="0" y="0" width="63" height="10" rx="5" fill="var(--brand-accent)"></rect>
+              </svg>
+              <span class="ds-bar-value">3,1k</span>
+            </div>
+            <div class="ds-bar-row">
+              <span class="ds-bar-label">Relatórios v3</span>
+              <svg class="ds-bar-svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0" y="0" width="200" height="10" rx="5" fill="var(--surface-muted)"></rect>
+                <rect x="0" y="0" width="56" height="10" rx="5" fill="var(--brand-accent)"></rect>
+              </svg>
+              <span class="ds-bar-value">2,8k</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-chart-card">
+          <div class="ds-chart-head">
+            <span class="ds-chart-title">Distribuição de Esforço na Sprint</span>
+            <span class="ds-chart-sub">100% alocado</span>
+          </div>
+          <div class="ds-stacked-bar" aria-label="Distribuição de esforço">
+            <div class="ds-stacked-seg" style="width: 48%; background-color: var(--brand-accent);"></div>
+            <div class="ds-stacked-seg" style="width: 27%; background-color: var(--success-dot);"></div>
+            <div class="ds-stacked-seg" style="width: 15%; background-color: var(--warning-dot);"></div>
+            <div class="ds-stacked-seg" style="width: 10%; background-color: var(--ink-subtle);"></div>
+          </div>
+          <div class="ds-legend">
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background: var(--brand-accent);"></span>Produto (48%)</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background: var(--success-dot);"></span>Qualidade &amp; PDF (27%)</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background: var(--warning-dot);"></span>Infraestrutura (15%)</span>
+            <span class="ds-legend-item"><span class="ds-legend-swatch" style="background: var(--ink-subtle);"></span>Documentação (10%)</span>
+          </div>
+          <p style="font-size: 12px; color: var(--ink-muted); margin-top: 1rem; margin-bottom: 0;">
+            Barras vetoriais garantem nitidez absoluta em zoom 400% no PDF sem depender de renderização via canvas.
+          </p>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Linha do Tempo Editorial</div>
+      <div class="ds-card">
+        <div class="ds-timeline">
+          <div class="ds-timeline-item">
+            <span class="ds-timeline-date">30/11/2026</span>
+            <div class="ds-timeline-content">
+              <div class="ds-timeline-dot"></div>
+              <div class="ds-timeline-head">
+                <span class="ds-timeline-title">Entrega do Showroom Design System v3</span>
+                <span class="ds-badge ds-badge--success">Atual</span>
+              </div>
+              <p class="ds-timeline-desc">Definição de tokens CSS, paleta Zinc Editorial, 6 temas multi-marca e catálogo atômico completo.</p>
+            </div>
+          </div>
+          <div class="ds-timeline-item">
+            <span class="ds-timeline-date">04/12/2026</span>
+            <div class="ds-timeline-content">
+              <div class="ds-timeline-dot"></div>
+              <div class="ds-timeline-head">
+                <span class="ds-timeline-title">Motor de Macros Jinja2 &amp; Build Single-File</span>
+                <span class="ds-badge ds-badge--accent">Planejado</span>
+              </div>
+              <p class="ds-timeline-desc">Substituição das f-strings em <code class="ds-code-inline">novo_documento.py</code> por componentes reutilizáveis com CSS embutido.</p>
+            </div>
+          </div>
+          <div class="ds-timeline-item">
+            <span class="ds-timeline-date">08/12/2026</span>
+            <div class="ds-timeline-content">
+              <div class="ds-timeline-dot"></div>
+              <div class="ds-timeline-head">
+                <span class="ds-timeline-title">Script de Quebra de Página Blindado</span>
+                <span class="ds-badge ds-badge--neutral">Planejado</span>
+              </div>
+              <p class="ds-timeline-desc">Auditoria automatizada no Playwright para detectar overflow, órfãos e tabelas cortadas antes de salvar o PDF.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subsection-label">Diagrama de Arquitetura (SVG Vetorial)</div>
+      <figure class="ds-diagram-figure">
+        <div class="ds-diagram-canvas">
+          <svg width="720" height="104" viewBox="0 0 720 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline de geração de relatórios v3">
+            <!-- Conector 1 -->
+            <line x1="158" y1="52" x2="196" y2="52" stroke="#a1a1aa" stroke-width="1.75"/>
+            <polygon points="196,48 204,52 196,56" fill="#a1a1aa"/>
+            <!-- Conector 2 -->
+            <line x1="346" y1="52" x2="384" y2="52" stroke="#a1a1aa" stroke-width="1.75"/>
+            <polygon points="384,48 392,52 384,56" fill="#a1a1aa"/>
+            <!-- Conector 3 -->
+            <line x1="534" y1="52" x2="572" y2="52" stroke="#a1a1aa" stroke-width="1.75"/>
+            <polygon points="572,48 580,52 572,56" fill="#a1a1aa"/>
+
+            <!-- Nó 1 -->
+            <rect x="8" y="18" width="150" height="68" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+            <text x="83" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#09090b">1. Dados / YAML</text>
+            <text x="83" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#71717a">Contexto + Tema</text>
+
+            <!-- Nó 2 -->
+            <rect x="204" y="18" width="142" height="68" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+            <text x="275" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#09090b">2. Macros Jinja2</text>
+            <text x="275" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#71717a">Átomos &amp; Organismos</text>
+
+            <!-- Nó 3 -->
+            <rect x="392" y="18" width="142" height="68" rx="8" fill="var(--brand-accent-soft)" stroke="var(--brand-accent)" stroke-width="1.75"/>
+            <text x="463" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="var(--brand-accent-ink)">3. HTML Single-File</text>
+            <text x="463" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--brand-accent-ink)">CSS Tokens Embutidos</text>
+
+            <!-- Nó 4 -->
+            <rect x="580" y="18" width="132" height="68" rx="8" fill="#09090b" stroke="#09090b" stroke-width="1.5"/>
+            <text x="646" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4. PDF Blindado</text>
+            <text x="646" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#a1a1aa">Auditoria Playwright</text>
+          </svg>
+        </div>
+        <figcaption class="ds-diagram-caption">
+          <span><strong>Figura 1.</strong> Pipeline determinístico de geração de relatórios sem dependência de CDN.</span>
+          <span class="ds-mono">SVG Nativo</span>
+        </figcaption>
+      </figure>
+
+      <div class="ds-subsection-label">Rodapé de Aprovação (Sign-off)</div>
+      <div class="ds-signoff">
+        <div class="ds-signoff-col">
+          <span class="ds-signoff-role">Elaboração Técnica</span>
+          <span class="ds-signoff-name">Victor Rubinec</span>
+          <span class="ds-signoff-meta">Arquitetura &amp; Design System</span>
+        </div>
+        <div class="ds-signoff-col">
+          <span class="ds-signoff-role">Validação de Produto</span>
+          <span class="ds-signoff-name">Comitê Join4 / Tríade</span>
+          <span class="ds-signoff-meta">Padrão Multi-Marca v3</span>
+        </div>
+        <div class="ds-signoff-col">
+          <span class="ds-signoff-role">Status do Artefato</span>
+          <span class="ds-signoff-name">Pronto para Revisão Visual</span>
+          <span class="ds-signoff-meta">30/11/2026 • A4 Portrait</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ds-footer">
+      <span>Agentic Knowledge OS • Design System v3</span>
+      <span>Showroom de Componentes Atômicos</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeSelect = document.getElementById('theme-select');
+      const densitySelect = document.getElementById('density-select');
+      const themeBadge = document.getElementById('active-theme-badge');
+
+      const themeNames = {
+        'knowledge-os': 'Knowledge OS',
+        'join4': 'Join4',
+        'triade': 'Tríade',
+        'atlantica': 'Atlântica',
+        'studio-kustom': 'Studio Kustom',
+        'rpg': 'Ordem 2 RPG'
+      };
+
+      themeSelect.addEventListener('change', function (e) {
+        const val = e.target.value;
+        root.setAttribute('data-theme', val);
+        themeBadge.textContent = themeNames[val] || val;
+      });
+
+      densitySelect.addEventListener('change', function (e) {
+        root.setAttribute('data-density', e.target.value);
+      });
+    })();
+  </script>
+</body>
+</html>

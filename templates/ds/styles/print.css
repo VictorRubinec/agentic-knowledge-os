@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Knowledge OS — Design System v3
+   Regras de Impressão A4 e Prevenção de Quebras
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: var(--ink-primary) !important;
+    font-size: 9.5pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .ds-page {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Evitar títulos órfãos */
+  h1, h2, h3, h4,
+  .ds-subsection-label,
+  .ds-header-editorial,
+  .ds-header-executive {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Correção Crítica: Tabelas podem quebrar entre páginas mantendo cabeçalho repetido */
+  .ds-table-wrap {
+    overflow: visible !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .ds-table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .ds-table thead {
+    display: table-header-group;
+  }
+
+  .ds-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Blocos atômicos curtos não quebram ao meio */
+  .ds-kpi,
+  .ds-callout,
+  .ds-decision,
+  .ds-kv-grid,
+  .ds-stat-bar,
+  .ds-code-block,
+  .ds-comparison-col,
+  .ds-chart-card,
+  .ds-timeline-item,
+  .ds-diagram-figure,
+  .ds-signoff,
+  .avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Links limpos para papel */
+  a {
+    text-decoration: none;
+    color: var(--brand-accent-ink);
+  }
+
+  .page-break {
+    break-before: always;
+    page-break-before: always;
+  }
+}
