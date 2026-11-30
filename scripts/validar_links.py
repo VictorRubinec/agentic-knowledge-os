@@ -22,6 +22,7 @@ if sys.stdout.encoding != "utf-8":
 # Diretórios e arquivos a serem ignorados
 IGNORE_DIRS = {
     ".git",
+    ".md-cache",
     "node_modules",
     ".agents",
     ".gemini",
