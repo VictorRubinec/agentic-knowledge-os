@@ -9,7 +9,10 @@ import uuid
 import logging
 from pathlib import Path
 from dataclasses import dataclass, field
-import yt_dlp
+try:
+    import yt_dlp
+except ImportError:
+    yt_dlp = None
 
 from config import TEMP_MEDIA_DIR
 
@@ -102,6 +105,9 @@ def baixar_reel_instagram(url: str, cookies_path: Path | None = None) -> Instagr
 
     if cookies_path and cookies_path.exists():
         ydl_opts["cookiefile"] = str(cookies_path)
+
+    if yt_dlp is None:
+        raise RuntimeError("yt-dlp não está instalado neste ambiente.")
 
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
